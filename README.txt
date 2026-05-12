@@ -1,0 +1,1 @@
+Open index.html to view the PGA Aronimink web trial. Upload index.html to GitHub/Vercel to view online.

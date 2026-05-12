@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PGA Championship Pick 3 Trial</title>
+<style>
+:root{
+  --navy:#06182f;
+  --navy2:#0b2545;
+  --red:#b5121b;
+  --white:#fff;
+  --cream:#f7f4ee;
+  --line:#d8dee8;
+  --green:#1f7a35;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  background:
+    linear-gradient(90deg, rgba(3,18,36,.96) 0%, rgba(3,18,36,.8) 36%, rgba(3,18,36,.2) 72%),
+    linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.25)),
+    url("https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=2400&q=80");
+  background-size:cover;
+  background-position:center;
+  color:#111827;
+}
+.page{max-width:1400px;margin:0 auto;padding:28px}
+.header{color:white;margin-bottom:26px}
+.logo-row{display:flex;align-items:flex-start;gap:24px}
+.logo{
+  width:150px;
+  min-height:120px;
+  border-right:1px solid rgba(255,255,255,.35);
+  padding-right:22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+}
+.logo .pga{font-size:42px;letter-spacing:.04em}
+.logo .sub{font-size:13px;color:#dbeafe;letter-spacing:.12em}
+.title h1{font-size:58px;letter-spacing:.04em;margin:0 0 12px;font-weight:950}
+.course{font-size:24px;letter-spacing:.08em;text-transform:uppercase}
+.live-row{display:flex;align-items:center;gap:18px;margin-top:28px}
+.live-badge{background:var(--red);padding:12px 22px;border-radius:4px;font-size:32px;font-weight:950}
+.round{font-size:24px;font-weight:900}
+.updated{font-size:18px;color:#e5e7eb;margin-top:4px}
+.grid{
+  display:grid;
+  grid-template-columns:530px 1fr;
+  gap:24px;
+  align-items:start;
+}
+.panel{
+  background:rgba(255,255,255,.96);
+  border:1px solid rgba(255,255,255,.45);
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+.panel-title{
+  background:linear-gradient(180deg,var(--navy),#071426);
+  color:white;
+  padding:13px 18px;
+  text-transform:uppercase;
+  font-weight:950;
+  letter-spacing:.06em;
+  font-size:22px;
+}
+table{width:100%;border-collapse:collapse}
+th{
+  background:linear-gradient(180deg,#1a354d,#0f2434);
+  color:white;
+  padding:12px 14px;
+  text-align:left;
+  font-size:13px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+td{
+  padding:14px;
+  border-bottom:1px solid var(--line);
+  font-size:18px;
+}
+.tourn td:nth-child(1){width:60px;text-align:center}
+.score{color:var(--red);font-weight:900}
+.flag{font-size:19px;margin-right:8px}
+.player{font-weight:900;color:#111827}
+.footer-link{
+  background:var(--navy);
+  color:white;
+  padding:14px 18px;
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:.04em;
+}
+.right-col{display:flex;flex-direction:column;gap:22px}
+.leader-card{width:520px}
+.leader-body{
+  background:linear-gradient(90deg,#fff,#f5f2ec);
+  padding:18px;
+}
+.leader-main{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+}
+.leader-name{
+  font-size:46px;
+  font-weight:950;
+  color:#071426;
+}
+.projected{
+  background:var(--red);
+  color:white;
+  min-width:110px;
+  text-align:center;
+  padding:12px 10px;
+  font-size:42px;
+  font-weight:950;
+}
+.projected small{display:block;font-size:10px;text-transform:uppercase}
+.leader-sub{
+  border-top:1px solid var(--line);
+  margin-top:14px;
+  padding-top:12px;
+  display:flex;
+  justify-content:space-between;
+  font-size:17px;
+  font-weight:800;
+}
+.up{color:var(--green)}
+.pool{max-width:790px}
+.pool th,.pool td{font-size:16px}
+.pool td{padding:13px 14px}
+.pool td:nth-child(1){width:60px;text-align:center}
+.pool td:nth-child(3){color:var(--red);font-weight:900;text-align:center}
+.picktext{font-size:14px}
+.bottom-bar{
+  position:fixed;
+  left:28px;right:28px;bottom:20px;
+  background:linear-gradient(90deg,var(--navy),#102844);
+  color:white;
+  min-height:58px;
+  display:grid;
+  grid-template-columns:140px 1fr 1fr 1fr 1fr;
+  align-items:center;
+  box-shadow:0 12px 35px rgba(0,0,0,.35);
+}
+.bottom-cell{padding:12px 18px;border-left:1px solid rgba(255,255,255,.2);font-size:16px}
+.bottom-cell:first-child{border-left:0;font-size:38px;font-weight:950;text-align:center}
+@media(max-width:1000px){
+  .grid{grid-template-columns:1fr}
+  .leader-card{width:100%}
+  .title h1{font-size:38px}
+  .bottom-bar{position:static;margin-top:22px;grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <div class="logo-row">
+      <div class="logo">
+        <div class="pga">PGA</div>
+        <div class="sub">CHAMPIONSHIP</div>
+        <div class="sub">ARONIMINK</div>
+      </div>
+      <div class="title">
+        <h1>PGA CHAMPIONSHIP</h1>
+        <div class="course">Aronimink Golf Club | Newtown Square, PA</div>
+        <div class="live-row">
+          <div class="live-badge">LIVE</div>
+          <div>
+            <div class="round">SECOND ROUND</div>
+            <div class="updated">Updated 1 minute ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="panel">
+      <div class="panel-title">Tournament Leaderboard</div>
+      <table class="tourn">
+        <thead>
+          <tr><th>Pos</th><th>Player</th><th>Today</th><th>Thru</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td class="player"><span class="flag">🏴</span>Rory McIlroy</td><td class="score">-4</td><td>15</td><td class="score">-9</td></tr>
+          <tr><td>2</td><td class="player"><span class="flag">🇺🇸</span>Xander Schauffele</td><td class="score">-2</td><td>15</td><td class="score">-7</td></tr>
+          <tr><td>T3</td><td class="player"><span class="flag">🇺🇸</span>Bryson DeChambeau</td><td class="score">-1</td><td>17</td><td class="score">-6</td></tr>
+          <tr><td>T3</td><td class="player"><span class="flag">🇺🇸</span>Scottie Scheffler</td><td>E</td><td>14</td><td class="score">-6</td></tr>
+          <tr><td>T5</td><td class="player"><span class="flag">🇺🇸</span>Collin Morikawa</td><td class="score">-2</td><td>F</td><td class="score">-5</td></tr>
+          <tr><td>T5</td><td class="player"><span class="flag">🏴</span>Tommy Fleetwood</td><td class="score">-3</td><td>16</td><td class="score">-5</td></tr>
+          <tr><td>T5</td><td class="player"><span class="flag">🇺🇸</span>Justin Thomas</td><td class="score">-1</td><td>15</td><td class="score">-5</td></tr>
+          <tr><td>8</td><td class="player"><span class="flag">🇸🇪</span>Ludvig Åberg</td><td class="score">-2</td><td>F</td><td class="score">-4</td></tr>
+          <tr><td>9</td><td class="player"><span class="flag">🇺🇸</span>Patrick Cantlay</td><td class="score">-1</td><td>17</td><td class="score">-3</td></tr>
+          <tr><td>10</td><td class="player"><span class="flag">🇺🇸</span>Sam Burns</td><td>E</td><td>F</td><td class="score">-2</td></tr>
+        </tbody>
+      </table>
+      <div class="footer-link">FULL TOURNAMENT LEADERBOARD ▶</div>
+    </section>
+
+    <div class="right-col">
+      <section class="panel leader-card">
+        <div class="panel-title">Projected Pool Leader</div>
+        <div class="leader-body">
+          <div class="leader-main">
+            <div class="leader-name">MATTHEW</div>
+            <div class="projected">-14<small>Projected Total</small></div>
+          </div>
+          <div class="leader-sub">
+            <div>CURRENTLY 1ST <span class="up">▲</span></div>
+            <div>Updated 1 minute ago</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel pool">
+        <div class="panel-title">Live Pool Leaderboard</div>
+        <table>
+          <thead>
+            <tr><th>Pos</th><th>Player</th><th>Projected</th><th>Thru</th><th>Picks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td class="player">Matthew</td><td>-14</td><td>15</td><td class="picktext">R.McIlroy, S.Scheffler, C.Morikawa</td></tr>
+            <tr><td>2</td><td class="player">Josh</td><td>-12</td><td>15</td><td class="picktext">R.McIlroy, X.Schauffele, J.Thomas</td></tr>
+            <tr><td>3</td><td class="player">Andrew</td><td>-10</td><td>15</td><td class="picktext">S.Scheffler, T.Fleetwood, S.Burns</td></tr>
+            <tr><td>T4</td><td class="player">Ben</td><td>-8</td><td>17</td><td class="picktext">R.McIlroy, B.DeChambeau, P.Cantlay</td></tr>
+            <tr><td>T4</td><td class="player">Chris</td><td>-8</td><td>F</td><td class="picktext">X.Schauffele, C.Morikawa, L.Åberg</td></tr>
+            <tr><td>6</td><td class="player">Ryan</td><td>-6</td><td>F</td><td class="picktext">R.McIlroy, J.Thomas, P.Cantlay</td></tr>
+            <tr><td>7</td><td class="player">Steve</td><td>-4</td><td>F</td><td class="picktext">B.DeChambeau, S.Burns, L.Åberg</td></tr>
+          </tbody>
+        </table>
+        <div class="footer-link">FULL POOL LEADERBOARD ▶</div>
+      </section>
+    </div>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-cell">PGA</div>
+    <div class="bottom-cell">ROUND 2 IN PROGRESS</div>
+    <div class="bottom-cell">ARONIMINK GOLF CLUB</div>
+    <div class="bottom-cell">Weather: 72°F</div>
+    <div class="bottom-cell">Updated 1 minute ago</div>
+  </div>
+</div>
+</body>
+</html>
